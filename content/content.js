@@ -11,6 +11,7 @@ const CONFIG = {
         likeSvg: '[aria-label="Like"]',
         unLikeSvg: '[aria-label="Unlike"]',
         likeCount: '[role="button"]',
+        commentLike: '[height="12]"'
     }
 }
 
@@ -140,10 +141,15 @@ function hideLikes(enabled){
         const likeButton = svg.closest("span")?.parentElement?.closest("span");
         const likeCount = likeButton?.nextElementSibling;
 
+        // Ignore the "like comment" heart icon
+        // Currently targeted by size (post/reel like button has height = 24)
+        if (!likeButton?.getAttribute("height")>=24){
+            likeButton?.classList.toggle("hidden-by-extension", enabled);
+        }
         likeButton?.classList.toggle("hidden-by-extension", enabled);
 
-        // When a post has no visible like count, the next sibling is 
-        // the comment button instead, so only hide it if it's the count
+        // When a post has no visible like count, the next sibling is the 
+        // comment button instead, so only hide it if it's the count
         if (likeCount?.matches(CONFIG.selectors.likeCount)){
             likeCount.classList.toggle("hidden-by-extension", enabled);
         }
