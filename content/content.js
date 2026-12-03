@@ -132,26 +132,20 @@ function muteAudio(enabled){
 }
 
 function hideLikes(enabled){
-    const likeSVGs = document.querySelectorAll(CONFIG.selectors.likeSvg);
-    const unLikeSVGs = document.querySelectorAll(CONFIG.selectors.unLikeSvg);
+    const hearts = document.querySelectorAll(
+        `${CONFIG.selectors.likeSvg}`, `${CONFIG.selectors.unLikeSvg}`
+    );
 
-    // Loop over posts not liked yet
-    for (const svg of likeSVGs){
-        const hearts = document.querySelectorAll(
-            `${CONFIG.selectors.likeSvg}`, `${CONFIG.selectors.unLikeSvg}`
-        );
+    for (const svg of hearts){
+        const likeButton = svg.closest("span")?.parentElement?.closest("span");
+        const likeCount = likeButton?.nextElementSibling;
 
-        for (const svg of hearts){
-            const likeButton = svg.closest("span")?.parentElement?.closest("span");
-            const likeCount = likeButton?.nextElementSibling;
+        likeButton?.classList.toggle("hidden-by-extension", enabled);
 
-            likeButton?.classList.toggle("hidden-by-extension", enabled);
-
-            // When a post has no visible like count, the next sibling is 
-            // the comment button instead, so only hide it if it's the count
-            if (likeCount?.matches(CONFIG.selectors.likeCount)){
-                likeCount.classList.toggle("hidden-by-extension", enabled);
-            }
+        // When a post has no visible like count, the next sibling is 
+        // the comment button instead, so only hide it if it's the count
+        if (likeCount?.matches(CONFIG.selectors.likeCount)){
+            likeCount.classList.toggle("hidden-by-extension", enabled);
         }
     }
 }
