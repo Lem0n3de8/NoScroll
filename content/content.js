@@ -7,7 +7,9 @@ const CONFIG = {
         exploreTab: 'a[href="/explore/"]',
         loadingState: '[data-visualcompletion="loading-state"]',
         comments: '[aria-label="Comment"]',
-        button: '[role="button"]'
+        button: '[role="button"]',
+        likeSvg: '[aria-label="Like"]',
+        likeCount: '[role="button"]',
     }
 }
 
@@ -127,6 +129,24 @@ function muteAudio(enabled){
         };
     }
 }
+
+function hideLikes(enabled){
+    const likeSVGs = document.querySelectorAll(CONFIG.selectors.likeSvg);
+
+    for (const svg of likeSVGs){
+        svgParentSpan = svg.closest("span")?.parentElement?.closest("span");
+        likeCountSpan = svgParentSpan.nextElementSibling;
+        svgParentSpan?.classList.toggle("hidden-by-extension", enabled);
+
+        // Sometimes, the like count is not displayed (or there's no like) 
+        // so likeCountSpan will point to the comment section svg. 
+        // We ensure that the like count is actually selected
+        if (likeCountSpan.matches(CONFIG.selectors.likeCount)){
+            likeCountSpan?.classList.toggle("hidden-by-extension", enabled);
+        }
+    }
+}
+
 // Reels
 function setReelsTabHidden(){
     const reelsTab = document.querySelector(CONFIG.selectors.reelsTab);
@@ -190,6 +210,7 @@ async function applySettings() {
     hideCommentButtons(settings.hideComments ?? false);
     hideCommentSection(settings.hideComments ?? false);
     muteAudio(settings.muteAudio ?? false);
+    hideLikes(settings.hideLikes ?? false);
 
     // Auto enabled settings
     updateExplorePage();
