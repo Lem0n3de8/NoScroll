@@ -134,18 +134,15 @@ function muteAudio(enabled){
 
 function hideLikes(enabled){
     const hearts = document.querySelectorAll(
-        `${CONFIG.selectors.likeSvg}`, `${CONFIG.selectors.unLikeSvg}`
+        `${CONFIG.selectors.likeSvg}, ${CONFIG.selectors.unLikeSvg}`
     );
 
     for (const svg of hearts){
+        // Ignore the "like comment" hearts (posts/reels hearts are 24px)
+        if (Number(svg.getAttribute("height")) < 24) continue;
         const likeButton = svg.closest("span")?.parentElement?.closest("span");
         const likeCount = likeButton?.nextElementSibling;
 
-        // Ignore the "like comment" heart icon
-        // Currently targeted by size (post/reel like button has height = 24)
-        if (!likeButton?.getAttribute("height")>=24){
-            likeButton?.classList.toggle("hidden-by-extension", enabled);
-        }
         likeButton?.classList.toggle("hidden-by-extension", enabled);
 
         // When a post has no visible like count, the next sibling is the 
