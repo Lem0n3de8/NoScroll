@@ -137,26 +137,23 @@ function hideLikes(enabled){
 
     // Loop over posts not liked yet
     for (const svg of likeSVGs){
-        const svgParentSpan = svg.closest("span")?.parentElement?.closest("span");    // Like button
-        const likeCountSpan = svgParentSpan?.nextElementSibling;                      // Like count
+        const hearts = document.querySelectorAll(
+            `${CONFIG.selectors.likeSvg}`, `${CONFIG.selectors.unLikeSvg}`
+        );
 
-        svgParentSpan?.classList.toggle("hidden-by-extension", enabled);
+        for (const svg of hearts){
+            const likeButton = svg.closest("span")?.parentElement?.closest("span");
+            const likeCount = likeButton?.nextElementSibling;
 
-        // Sometimes, the like count is not displayed (or there's no like) 
-        // so likeCountSpan will point to the comment section svg. 
-        // We ensure that the like count is actually selected
-        if (likeCountSpan?.matches(CONFIG.selectors.likeCount)){
-            likeCountSpan?.classList.toggle("hidden-by-extension", enabled);
+            likeButton?.classList.toggle("hidden-by-extension", enabled);
+
+            // When a post has no visible like count, the next sibling is 
+            // the comment button instead, so only hide it if it's the count
+            if (likeCount?.matches(CONFIG.selectors.likeCount)){
+                likeCount.classList.toggle("hidden-by-extension", enabled);
+            }
         }
     }
-
-    // Loop over posts already liked (red heart)
-    for (const usvg of unLikeSVGs){
-        const usvgParentSpan = usvg.closest("span")?.parentElement?.closest("span");
-
-        usvgParentSpan?.classList.toggle("hidden-by-extension", enabled);
-    }
-
 }
 
 // Reels
