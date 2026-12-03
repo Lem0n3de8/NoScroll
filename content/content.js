@@ -137,9 +137,8 @@ function hideLikes(enabled){
 
     // Loop over posts not liked yet
     for (const svg of likeSVGs){
-        svgParentSpan = svg.closest("span")?.parentElement?.closest("span");    // Like button
-        likeCountSpan = svgParentSpan.nextElementSibling;                       // Like count
-        console.error("NEXT ELEMENT SIBLING:", likeCountSpan)
+        const svgParentSpan = svg.closest("span")?.parentElement?.closest("span");    // Like button
+        const likeCountSpan = svgParentSpan?.nextElementSibling;                      // Like count
 
         svgParentSpan?.classList.toggle("hidden-by-extension", enabled);
 
@@ -153,7 +152,7 @@ function hideLikes(enabled){
 
     // Loop over posts already liked (red heart)
     for (const usvg of unLikeSVGs){
-        usvgParentSpan = usvg.closest("span")?.parentElement?.closest("span");
+        const usvgParentSpan = usvg.closest("span")?.parentElement?.closest("span");
 
         usvgParentSpan?.classList.toggle("hidden-by-extension", enabled);
     }
