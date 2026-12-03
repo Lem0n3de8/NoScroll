@@ -41,6 +41,7 @@ Contains a simple popup user interface to toggle settings:
 | Void mode                | Turn the page blank |
 | Hide comments            | Disable comments button and comments section |
 | Mute audio               | Turn off all sound |
+| Hide likes               | Hide like and likes count |
 
 
 There is also some content removed by default:
