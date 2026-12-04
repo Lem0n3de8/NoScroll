@@ -1,0 +1,11 @@
+---
+name: Feature template
+about: Request a feature you'd like to see in the extension
+title: "feat: <title>"
+labels: enhancement
+assignees: ''
+
+---
+
+<!-- Please describe the change you'd like to see, and give enough details.-->
+<!-- If you have more than one suggestion, open an issue for each.-->
