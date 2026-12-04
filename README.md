@@ -6,7 +6,7 @@ A Firefox extension that removes Instagram's most distracting features while kee
 [![Static Badge](https://img.shields.io/badge/License-GPL3.0-green?style=for-the-badge)](./LICENSE)
 [![Static Badge](https://img.shields.io/badge/Latest--version-0.7.1-blue?style=for-the-badge)](https://github.com/Lem0n3de8/NoScroll/releases)
 <a href="https://addons.mozilla.org/en-US/firefox/addon/noscrollinstagram/">
-  <img src="icons/get-the-addon-small.png" alt="Build Status" height="29">
+  <img src="misc/images/get-the-addon-small.png" alt="Get the add-on for Firefox" height="29">
 </a>
       
 ## Table of Contents
@@ -57,7 +57,8 @@ There is also some content removed by default:
 
 Other Firefox-based browsers should work but have not been tested.
 
-**Experimental:** Starting with v0.7.0, I'm trying to add support for android
+**Experimental:** Starting with v0.7.0, I'm trying to add support for android.
+
 **Known Limitations:** Some features are English-only. See [#37](https://github.com/Lem0n3de8/NoScroll/issues/37)
 
 ## Privacy Notice
