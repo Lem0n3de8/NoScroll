@@ -82,7 +82,7 @@ If you've encountered some unexpected behavior while using this extension, or yo
 
 ## Suggested contributions
 
-Check the [existing issues](https://github.com/Lem0n3de8/NoScroll/issues?q=is%3Aissue+state%3Aopen) and look for issues labeld [good first issue](https://github.com/Lem0n3de8/NoScroll/issues?q=is%3Aissue+state%3Aopen+label%3A%22good+first+issue%22) without any contribution yet. They will be easier for a first contribution. Alternatively, you can use the following ideas:
+Check the [existing issues](https://github.com/Lem0n3de8/NoScroll/issues?q=is%3Aissue+state%3Aopen) and look for issues labeled [good first issue](https://github.com/Lem0n3de8/NoScroll/issues?q=is%3Aissue+state%3Aopen+label%3A%22good+first+issue%22) without any contribution yet. They will be easier for a first contribution. Alternatively, you can use the following ideas:
 - Refactor or simplify existing code
 - Test browser compatibility
 - Improve documentation
@@ -90,4 +90,4 @@ Check the [existing issues](https://github.com/Lem0n3de8/NoScroll/issues?q=is%3A
 
 
 ## Questions
-If you have a question after reading this document, or at any stage during development, feel free start a discussion in [Noscroll/Discussions](https://github.com/Lem0n3de8/NoScroll/discussions/categories/general)
+If you have a question after reading this document, or at any stage during development, feel free to open an issue and ask for help.
