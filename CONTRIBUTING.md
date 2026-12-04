@@ -10,6 +10,7 @@ Welcome! If you are interested in contributing in any way to this extension, ple
     - [3. Code style](#3-code-style)
     - [4. Testing the changes](#4-testing-the-changes)
     - [5. Opening a pull request](#5-opening-a-pull-request)
+    - [About LLM usage](#about-llm-usage)
 - [Reporting bugs and requesting features](#reporting-bugs-and-requesting-features)
 - [Suggested contributions](#suggested-contributions)
 - [Questions](#questions)
@@ -73,17 +74,20 @@ Once you are satisfied with the changes you've made and you checked that the cod
 3. Click on it and describe the changes you've made.
 4. Submit your PR and wait for eventual comments/reviews.
 
+### About LLM usage:
+You are free to use LLMs to your liking and to help you. However the code should be written by you; the PR should be opened by you, and any use of LLMs to write PR descriptions/comments will result in your PR being rejected.
 
 ## Reporting bugs and requesting features
 If you've encountered some unexpected behavior while using this extension, or you'd like a new feature, [open an issue](https://github.com/Lem0n3de8/NoScroll/issues) and describe your issue/request.
 
 ## Suggested contributions
+
+Check the [existing issues](https://github.com/Lem0n3de8/NoScroll/issues?q=is%3Aissue+state%3Aopen) and look for issues labeld [good first issue](https://github.com/Lem0n3de8/NoScroll/issues?q=is%3Aissue+state%3Aopen+label%3A%22good+first+issue%22) without any contribution yet. They will be easier for a first contribution. Alternatively, you can use the following ideas:
 - Refactor or simplify existing code
 - Test browser compatibility
-- Make changes to popup CSS and UI
 - Improve documentation
 - New features
 
 
 ## Questions
-If you have a question after reading this document, or at any stage during development, feel free to open an issue and ask for help.
+If you have a question after reading this document, or at any stage during development, feel free start a discussion in [Noscroll/Discussions](https://github.com/Lem0n3de8/NoScroll/discussions/categories/general)
