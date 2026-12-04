@@ -2,10 +2,12 @@
 
 A Firefox extension that removes Instagram's most distracting features while keeping messaging intact.
     
-[![Static Badge](https://img.shields.io/badge/Firefox_add--on-blue?style=for-the-badge&logo=firefox)](https://addons.mozilla.org/en-US/firefox/addon/noscrollinstagram/)
 [![Static Badge](https://img.shields.io/badge/Maintained%3F-yes-brightgreen?style=for-the-badge)](https://github.com/Lem0n3de8/NoScroll/commits)
-[![Static Badge](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](./LICENSE)
+[![Static Badge](https://img.shields.io/badge/License-GPL3.0-green?style=for-the-badge)](./LICENSE)
 [![Static Badge](https://img.shields.io/badge/Latest--version-0.7.1-blue?style=for-the-badge)](https://github.com/Lem0n3de8/NoScroll/releases)
+<a href="https://addons.mozilla.org/en-US/firefox/addon/noscrollinstagram/">
+  <img src="icons/get-the-addon-small.png" alt="Build Status" height="29">
+</a>
       
 ## Table of Contents
 
