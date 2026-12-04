@@ -75,4 +75,9 @@ async function saveFormToLocalStorage(formData) {
 }
 
 // Initial load when popup appears
+const versionEl = document.getElementById("extension-version");
+if (versionEl && typeof browser !== "undefined" && browser.runtime?.getManifest) {
+    const { version } = browser.runtime.getManifest();
+    if (version) versionEl.textContent = `v${version}`;
+}
 loadFormFromLocalStorage();
