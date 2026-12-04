@@ -1,7 +1,7 @@
 # NoScroll
 
 A Firefox extension that removes Instagram's most distracting features while keeping messaging intact.
-    
+
 [![Static Badge](https://img.shields.io/badge/Maintained%3F-yes-brightgreen?style=for-the-badge)](https://github.com/Lem0n3de8/NoScroll/commits)
 [![Static Badge](https://img.shields.io/badge/License-GPL3.0-green?style=for-the-badge)](./LICENSE)
 [![Static Badge](https://img.shields.io/badge/Latest--version-0.7.1-blue?style=for-the-badge)](https://github.com/Lem0n3de8/NoScroll/releases)
@@ -20,14 +20,12 @@ A Firefox extension that removes Instagram's most distracting features while kee
 
 
 ## About
-Every time I open Instagram just to reply to a friend, I eventually end up scrolling. NoScroll was created to remove the most distracting parts of Instagram while keeping messaging and other essential features accessible.
-
 NoScroll is a content blocker for Instagram available for Firefox. With a simple popup UI, you can toggle on/off distracting elements such as Stories, Reels and Explore page.
 
 ## How to Install
 
 - Install NoScroll like any other extension via Firefox's addons website. You can find the extension here: [NoScroll for Firefox](https://addons.mozilla.org/en-US/firefox/addon/noscrollinstagram/)
-- Alternatively you can download the latest version from the `Releases` tab: [NoScroll for Firefox](https://github.com/Lem0n3de8/NoScroll/releases)
+- Alternatively you can download the latest version from the `Releases` tab: [NoScroll for Firefox](https://github.com/Lem0n3de8/NoScroll/releases/latest)
     - To install web extensions from file, go to `about:addons` and select `Install add-on from file` in the gear icon at the top right.
 
 ## Current Features:
@@ -57,9 +55,10 @@ There is also some content removed by default:
 - <img src="misc/images/firefox_logo.png" width="12" > Firefox
 - <img src="misc/images/zen_logo.png" width="12" > Zen browser
 
-Other Firefox-based browsers may work but have not been tested.
+Other Firefox-based browsers should work but have not been tested.
 
 **Experimental:** Starting with v0.7.0, I'm trying to add support for android
+**Known Limitations:** Some features are English-only. See [#37](https://github.com/Lem0n3de8/NoScroll/issues/37)
 
 ## Privacy Notice
 NoScroll is simple and privacy friendly. It does not collect any data or require special permissions.
