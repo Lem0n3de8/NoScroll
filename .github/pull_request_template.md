@@ -1,15 +1,6 @@
----
-name: Feature PR template
-about: Open a pull request to submit a feature
-title: "feat:"
-labels: enhancement
-assignees: ''
-
----
-
 ## Description
 <!-- Please include a summary of the change -->
-<!-- If you have a lot of changes, create a new section and list them one by one to have a good overview>
+<!-- If you have a lot of changes, create a new section and list them one by one to have a good overview -->
 <!-- Any details that you think are important to review this PR? -->
 <!-- Any issue or other PR related to this one?-->
 
@@ -23,9 +14,16 @@ assignees: ''
 ## Checks
 <!-- Select which apply-->
 <!-- Replace '[ ]' by '[x]' to select-->
+- [ ] Tested on Firefox (desktop)
 - [ ] The popup is displayed correctly and reflects the changes made.
 - [ ] There is no undesired effect on other UI elements.
-- [ ] No undesired effects have appeared
+- [ ] Toggled the setting on **and** off; turning it off restores the page
+- [ ] Checked home feed, a post page (`/p/`), and a profile
+- [ ] No leftover `console.log` / debug code
+- [ ] README updated if a setting was added or changed
+
+
+
 
 ### Additional information
 <!-- Include comments or other information you think is necessary -->
