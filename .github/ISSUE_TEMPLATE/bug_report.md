@@ -1,9 +1,9 @@
 ---
 name: Bug report
-about: Report a report to help us improve the extension
-title: "[BUG]"
+about: Report a bug to help us improve the extension
+title: "bug: <title>"
 labels: bug
-assignees: ''
+assignees: 'Lem0n3de8'
 
 ---
 
@@ -18,11 +18,10 @@ Steps to reproduce the issue:
 ### Screenshots:
 <!-- Include images if it helps illustrate the bug -->
 
-### Desktop:
-<!-- Complete this section -->
- - OS: [e.g. MacOS, Windows]
- - Browser: [e.g. chrome, safari]
- - Extension version: [e.g. 1.2.0]
+### Environment:
+- Browser: (Firefox, Zen Browser, Firefox Android,...)
+- Extension version: (v0.6.0, v0.7.0, v0.7.1,...)
+- Instagram Language: (English, German, Spanish,...)
 
 ### Additional context
-<!-- Add any other context about the problem here. -->
+<!-- Add any other context or information about the problem here. -->
