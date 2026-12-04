@@ -6,6 +6,7 @@ const homeFeedCheck = document.getElementById("home-feed-check");
 const grayScaleCheck = document.getElementById("gray-scale-check")
 const hideCommentsCheck = document.getElementById("hide-comments-check");
 const muteAudioCheck = document.getElementById("mute-audio-check");
+const hideLikesCheck = document.getElementById("hide-likes-check");
 
 // Load the saved data
 async function loadFormFromLocalStorage(){
@@ -16,7 +17,8 @@ async function loadFormFromLocalStorage(){
             "grayScale",
             "voidMode",
             "hideComments",
-            "muteAudio"
+            "muteAudio",
+            "hideLikes"
         ])
         console.log("Loaded settings");
 
@@ -26,6 +28,7 @@ async function loadFormFromLocalStorage(){
         voidModeCheck.checked = settings.voidMode ?? false;
         hideCommentsCheck.checked = settings.hideComments ?? false;
         muteAudioCheck.checked = settings.muteAudio ?? false;
+        hideLikesCheck.checked = settings.hideLikes ?? false;
     }catch(error){
         console.log(error);
     }
@@ -52,6 +55,7 @@ async function saveFormToLocalStorage(formData) {
         const voidMode = voidModeCheck.checked;
         const hideComments = hideCommentsCheck.checked;
         const muteAudio = muteAudioCheck.checked;
+        const hideLikes = hideLikesCheck.checked;
 
         await browser.storage.local.set({
             homeStories,
@@ -59,7 +63,8 @@ async function saveFormToLocalStorage(formData) {
             grayScale,
             voidMode,
             hideComments,
-            muteAudio
+            muteAudio,
+            hideLikes
         });
 
         console.log("Settings saved!");
