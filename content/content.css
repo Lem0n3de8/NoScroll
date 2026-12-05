@@ -2,6 +2,10 @@
     display: none !important;
 }
 
+.noscroll-home-feed-lock {
+    overflow: hidden !important;
+}
+
 .apply-grayscale{
     filter:grayscale(1);
 }
