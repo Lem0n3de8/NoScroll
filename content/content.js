@@ -15,6 +15,15 @@ const CONFIG = {
     }
 }
 
+const HOME_PAGE_SCROLL_LOCK_CLASS = "noscroll-home-feed-lock";
+let homeFeedEnabled = false;
+
+function setHomeFeedScrollLock(shouldLock) {
+    if (document.body.classList.contains(HOME_PAGE_SCROLL_LOCK_CLASS) !== shouldLock) {
+        document.body.classList.toggle(HOME_PAGE_SCROLL_LOCK_CLASS, shouldLock);
+    }
+}
+
 // Settings 
 function setStoriesHidden(hidden) {
     const stories = document.querySelector(CONFIG.selectors.homePageStories);
@@ -23,21 +32,25 @@ function setStoriesHidden(hidden) {
 }
 
 function hideHomeFeed(hidden){
-    const posts = document.querySelectorAll("article");
+    homeFeedEnabled = hidden;
+    const shouldHideFeed = hidden && location.pathname === "/";
+    const posts = document.querySelectorAll(
+        shouldHideFeed ? "article" : "article.hidden-by-extension"
+    );
     const loadingWheel = document.querySelector(CONFIG.selectors.loadingState);
     
     for (const post of posts){
-        post.classList.toggle("hidden-by-extension", hidden);
+        post.classList.toggle("hidden-by-extension", shouldHideFeed);
     }
     // Remove the loading wheel
-    if (loadingWheel) loadingWheel.classList.toggle("hidden-by-extension", hidden);
-    
-    // Disable scrolling 
-    if (hidden) {
-        document.body.style.setProperty("overflow", "hidden", "important");
-    } else {
-        document.body.style.removeProperty("overflow");
-    }
+    if (loadingWheel) loadingWheel.classList.toggle("hidden-by-extension", shouldHideFeed);
+
+    setHomeFeedScrollLock(shouldHideFeed);
+}
+
+function updateHomeFeedScrollLock() {
+    const shouldLockScroll = homeFeedEnabled && location.pathname === "/";
+    setHomeFeedScrollLock(shouldLockScroll);
 }
 
 function setGrayScale(enabled){
@@ -201,13 +214,11 @@ function updateExplorePage(){
 async function applySettings() {
     const settings = await browser.storage.local.get();
     
-    const path = window.location.pathname;
-    
     // Home page settings
-    if (window.location.href === CONFIG.instagramUrl) {
+    if (window.location.pathname === "/") {
         setStoriesHidden(settings.homeStories ?? false);
-        hideHomeFeed(settings.homeFeed ?? false);
     }
+    hideHomeFeed(settings.homeFeed ?? false);
 
     // User settings
     setVoidMode(settings.voidMode ?? false);
@@ -229,9 +240,12 @@ browser.storage.local.onChanged.addListener((changes) =>{
     applySettings();
 })
 
+window.addEventListener("popstate", updateHomeFeedScrollLock);
+
 let applyTimeout;
 
 const observer = new MutationObserver(() => {
+    updateHomeFeedScrollLock();
     clearTimeout(applyTimeout);
 
     applyTimeout = setTimeout(() => {
@@ -243,3 +257,5 @@ observer.observe(document.body, {
     childList: true,
     subtree: true
 });
+
+applySettings();
