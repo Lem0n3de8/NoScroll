@@ -15,6 +15,22 @@ const CONFIG = {
     }
 }
 
+const HOME_PAGE_SCROLL_LOCK_CLASS = "noscroll-home-feed-lock";
+const HOME_FEED_PENDING_CLASS = "noscroll-home-feed-pending";
+let homeFeedEnabled = false;
+let initialSettingsLoad = true;
+let lastPathname = location.pathname;
+
+if (lastPathname === "/" && document.documentElement) {
+    document.documentElement.classList.add(HOME_FEED_PENDING_CLASS);
+}
+
+function setHomeFeedScrollLock(shouldLock) {
+    if (document.body.classList.contains(HOME_PAGE_SCROLL_LOCK_CLASS) !== shouldLock) {
+        document.body.classList.toggle(HOME_PAGE_SCROLL_LOCK_CLASS, shouldLock);
+    }
+}
+
 // Settings 
 function setStoriesHidden(hidden) {
     const stories = document.querySelector(CONFIG.selectors.homePageStories);
@@ -23,21 +39,36 @@ function setStoriesHidden(hidden) {
 }
 
 function hideHomeFeed(hidden){
-    const posts = document.querySelectorAll("article");
-    const loadingWheel = document.querySelector(CONFIG.selectors.loadingState);
-    
-    for (const post of posts){
-        post.classList.toggle("hidden-by-extension", hidden);
+    homeFeedEnabled = hidden;
+    const isHomePage = location.pathname === "/";
+    const shouldHideFeed = hidden && isHomePage;
+
+    if (isHomePage) {
+        const posts = document.querySelectorAll("article");
+        const loadingWheel = document.querySelector(CONFIG.selectors.loadingState);
+
+        for (const post of posts){
+            post.classList.toggle("hidden-by-extension", hidden);
+        }
+        // Remove the loading wheel
+        if (loadingWheel) loadingWheel.classList.toggle("hidden-by-extension", hidden);
     }
-    // Remove the loading wheel
-    if (loadingWheel) loadingWheel.classList.toggle("hidden-by-extension", hidden);
-    
-    // Disable scrolling 
-    if (hidden) {
-        document.body.style.setProperty("overflow", "hidden", "important");
-    } else {
-        document.body.style.removeProperty("overflow");
+
+    setHomeFeedScrollLock(shouldHideFeed);
+}
+
+function updateHomeFeedScrollLock() {
+    const currentPathname = location.pathname;
+    const shouldLockScroll = homeFeedEnabled && currentPathname === "/";
+    const routeChanged = currentPathname !== lastPathname;
+    lastPathname = currentPathname;
+
+    if (routeChanged && shouldLockScroll) {
+        hideHomeFeed(true);
+        return;
     }
+
+    setHomeFeedScrollLock(shouldLockScroll);
 }
 
 function setGrayScale(enabled){
@@ -199,39 +230,39 @@ function updateExplorePage(){
 
 
 async function applySettings() {
-    const settings = await browser.storage.local.get();
-    
-    const path = window.location.pathname;
-    
-    // Home page settings
-    if (window.location.href === CONFIG.instagramUrl) {
-        setStoriesHidden(settings.homeStories ?? false);
+    try {
+        const settings = await browser.storage.local.get();
+
+        // Home page settings
+        if (window.location.pathname === "/") {
+            setStoriesHidden(settings.homeStories ?? false);
+        }
         hideHomeFeed(settings.homeFeed ?? false);
+
+        // User settings
+        setVoidMode(settings.voidMode ?? false);
+        setReelsTabHidden(settings.sideReels ?? false);
+        setGrayScale(settings.grayScale ?? false);
+        hideCommentButtons(settings.hideComments ?? false);
+        hideCommentSection(settings.hideComments ?? false);
+        muteAudio(settings.muteAudio ?? false);
+        hideLikes(settings.hideLikes ?? false);
+
+        // Auto enabled settings
+        updateExplorePage();
+        blockReelsPage();
+    } finally {
+        if (initialSettingsLoad) {
+            document.documentElement.classList.remove(HOME_FEED_PENDING_CLASS);
+            initialSettingsLoad = false;
+        }
     }
-
-    // User settings
-    setVoidMode(settings.voidMode ?? false);
-    setReelsTabHidden(settings.sideReels ?? false);
-    setGrayScale(settings.grayScale ?? false);
-    hideCommentButtons(settings.hideComments ?? false);
-    hideCommentSection(settings.hideComments ?? false);
-    muteAudio(settings.muteAudio ?? false);
-    hideLikes(settings.hideLikes ?? false);
-
-    // Auto enabled settings
-    updateExplorePage();
-    blockReelsPage();
 }
-
-browser.storage.local.onChanged.addListener((changes) =>{
-    // When user settings change, rerun
-    console.log("Detected changes", changes);
-    applySettings();
-})
 
 let applyTimeout;
 
 const observer = new MutationObserver(() => {
+    updateHomeFeedScrollLock();
     clearTimeout(applyTimeout);
 
     applyTimeout = setTimeout(() => {
@@ -239,7 +270,30 @@ const observer = new MutationObserver(() => {
     }, 100);
 });
 
-observer.observe(document.body, {
-    childList: true,
-    subtree: true
-});
+let contentInitialized = false;
+
+function initializeContentScript() {
+    if (contentInitialized) return;
+    contentInitialized = true;
+
+    browser.storage.local.onChanged.addListener((changes) => {
+        // When user settings change, rerun
+        console.log("Detected changes", changes);
+        applySettings();
+    });
+
+    window.addEventListener("popstate", updateHomeFeedScrollLock);
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    applySettings();
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeContentScript, { once: true });
+} else {
+    initializeContentScript();
+}

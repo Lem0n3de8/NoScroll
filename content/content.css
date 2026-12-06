@@ -2,6 +2,14 @@
     display: none !important;
 }
 
+.noscroll-home-feed-lock {
+    overflow: hidden !important;
+}
+
+html.noscroll-home-feed-pending article {
+    visibility: hidden !important;
+}
+
 .apply-grayscale{
     filter:grayscale(1);
 }
