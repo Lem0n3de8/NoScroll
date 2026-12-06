@@ -9,6 +9,7 @@ const contentScript = fs.readFileSync(
     "utf8"
 );
 const scrollLockClass = "noscroll-home-feed-lock";
+const pendingClass = "noscroll-home-feed-pending";
 const hiddenClass = "hidden-by-extension";
 
 function createClassList() {
@@ -32,8 +33,9 @@ function createClassList() {
     };
 }
 
-function createHarness(initialSettings = {}) {
+function createHarness(initialSettings = {}, readyState = "complete") {
     const listeners = {};
+    const documentListeners = {};
     let mutationCallback;
     const posts = [createElement()];
     const body = {
@@ -59,9 +61,14 @@ function createHarness(initialSettings = {}) {
         return { classList: createClassList() };
     }
 
+    const documentElement = { classList: createClassList() };
     const document = {
         body,
-        documentElement: { classList: createClassList() },
+        documentElement,
+        readyState,
+        addEventListener(event, callback) {
+            documentListeners[event] = callback;
+        },
         querySelector() {
             return null;
         },
@@ -119,8 +126,17 @@ function createHarness(initialSettings = {}) {
     return {
         body,
         context,
+        documentElement,
         location,
         posts,
+        addPost() {
+            const post = createElement();
+            posts.push(post);
+            return post;
+        },
+        fireDOMContentLoaded() {
+            documentListeners.DOMContentLoaded();
+        },
         setPath(pathname) {
             location.pathname = pathname;
             location.href = `https://www.instagram.com${pathname}`;
@@ -144,6 +160,19 @@ function createHarness(initialSettings = {}) {
     };
 }
 
+test("homepage feed stays hidden until its saved setting is applied", async () => {
+    const harness = createHarness({ homeFeed: true }, "loading");
+
+    assert.equal(harness.documentElement.classList.contains(pendingClass), true);
+
+    harness.fireDOMContentLoaded();
+    await harness.initialize();
+
+    assert.equal(harness.documentElement.classList.contains(pendingClass), false);
+    assert.equal(harness.body.classList.contains(scrollLockClass), true);
+    assert.equal(harness.posts[0].classList.contains(hiddenClass), true);
+});
+
 test("home page hides the feed and locks scrolling when enabled", async () => {
     const harness = createHarness({ homeFeed: true });
 
@@ -158,11 +187,12 @@ test("home page leaves the feed and scrolling enabled when the setting is off", 
 
     await harness.initialize();
 
+    assert.equal(harness.documentElement.classList.contains(pendingClass), false);
     assert.equal(harness.body.classList.contains(scrollLockClass), false);
     assert.equal(harness.posts[0].classList.contains(hiddenClass), false);
 });
 
-test("home to own profile restores scrolling immediately on SPA mutation", async () => {
+test("home to own profile restores scrolling without revealing retained home posts", async () => {
     const harness = createHarness({ homeFeed: true });
     await harness.initialize();
 
@@ -170,7 +200,11 @@ test("home to own profile restores scrolling immediately on SPA mutation", async
 
     assert.equal(harness.body.classList.contains(scrollLockClass), false);
     await harness.initialize();
-    assert.equal(harness.posts[0].classList.contains(hiddenClass), false);
+    assert.equal(harness.posts[0].classList.contains(hiddenClass), true);
+
+    const profilePost = harness.addPost();
+    await harness.initialize();
+    assert.equal(profilePost.classList.contains(hiddenClass), false);
 });
 
 test("home to another user's profile restores scrolling", async () => {
@@ -241,6 +275,25 @@ test("setting changes dynamically enable and disable the home lock", async () =>
 
     await harness.changeSetting("homeFeed", false);
     assert.equal(harness.body.classList.contains(scrollLockClass), false);
+});
+
+test("disabling the setting off-home preserves retained posts until returning home", async () => {
+    const harness = createHarness({ homeFeed: true });
+    await harness.initialize();
+    const homePost = harness.posts[0];
+
+    harness.navigateByMutation("/darshanhalesh/");
+    await harness.initialize();
+    await harness.changeSetting("homeFeed", false);
+
+    assert.equal(harness.body.classList.contains(scrollLockClass), false);
+    assert.equal(homePost.classList.contains(hiddenClass), true);
+
+    harness.navigateByMutation("/");
+    await harness.initialize();
+
+    assert.equal(harness.body.classList.contains(scrollLockClass), false);
+    assert.equal(homePost.classList.contains(hiddenClass), false);
 });
 
 test("messages and discussions routes are unaffected", async () => {
