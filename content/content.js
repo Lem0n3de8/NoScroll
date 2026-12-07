@@ -219,7 +219,8 @@ async function applySettings() {
     hideLikes(settings.hideLikes ?? false);
 
     // Auto enabled settings
-    updateExplorePage();
+    // updateExplorePage();
+    if (path !== "/") updateExplorePage();
     blockReelsPage();
 }
 
