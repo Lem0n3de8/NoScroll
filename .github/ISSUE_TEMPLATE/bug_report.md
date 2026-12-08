@@ -2,8 +2,8 @@
 name: Bug report
 about: Report a bug to help us improve the extension
 title: "bug: <title>"
-labels: bug
-assignees: 'Lem0n3de8'
+labels: [type:bug, triage:needs-triage]
+assignees: ''
 
 ---
 

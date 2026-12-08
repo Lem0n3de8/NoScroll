@@ -2,7 +2,7 @@
 name: Feature request
 about: Request a feature you'd like to see in the extension
 title: "feat: <title>"
-labels: enhancement
+labels: [type:feature, triage:needs-triage]
 assignees: ''
 
 ---
