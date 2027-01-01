@@ -2,6 +2,18 @@
     display: none !important;
 }
 
-.apply-grayscale{
+html.ns-grayscale{
     filter:grayscale(1);
+}
+
+html.ns-void{
+    display: none !important;
+}
+
+html.ns-hide-stories [data-pagelet="story_tray"]{
+    display: none !important;
+}
+
+html.ns-hide-reels-icon a[href="/reels/"]{
+    display: none !important;
 }
