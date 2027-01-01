@@ -13,3 +13,7 @@ html.ns-void{
 html.ns-hide-stories [data-pagelet="story_tray"]{
     display: none !important;
 }
+
+html.ns-hide-reels-icon a[href="/reels/"]{
+    display: none !important;
+}

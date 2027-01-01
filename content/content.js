@@ -2,7 +2,6 @@
 const CONFIG = {
     instagramUrl: "https://www.instagram.com/",
     selectors:{
-        reelsTab: 'a[href="/reels/"]',
         exploreTab: 'a[href="/explore/"]',
         loadingState: '[data-visualcompletion="loading-state"]',
         comments: '[aria-label="Comment"]',
@@ -92,9 +91,7 @@ function hideCommentSection(enabled){
 }
 
 function muteAudio(enabled){
-    console.warn("FUNCTION MUTEAUDIO IS CALLED", enabled);
     if (enabled){
-        console.log("MUTED AUDIO IS ENABLED");
         const videos = document.querySelectorAll("video");
 
         for (const video of videos){
@@ -127,16 +124,13 @@ function hideLikes(enabled){
 }
 
 // Reels
-function setReelsTabHidden(){
-    const reelsTab = document.querySelector(CONFIG.selectors.reelsTab);
-    if (!reelsTab) return;
-
-    reelsTab.classList.add("hidden-by-extension");
+function hideReelsIcon(){
+    root.classList.add("ns-hide-reels-icon");
 }
 
-function blockReelsPage() {
-    if (window.location.href.includes('instagram.com/reels')){
-        window.location.href = CONFIG.instagramUrl;
+function redirectReels() {
+    if (window.location.href.includes('instagram.com/reels/')){
+        window.location.replace("/");
     }
 }
 
@@ -184,7 +178,7 @@ async function applySettings() {
 
     // User settings
     setVoidMode(settings.voidMode ?? false);
-    setReelsTabHidden(settings.sideReels ?? false);
+    hideReelsIcon(settings.sideReels ?? false);
     setGrayScale(settings.grayScale ?? false);
     hideCommentButtons(settings.hideComments ?? false);
     hideCommentSection(settings.hideComments ?? false);
@@ -194,7 +188,7 @@ async function applySettings() {
     // Auto enabled settings
     // updateExplorePage();
     if (path !== "/") updateExplorePage();
-    blockReelsPage();
+    redirectReels();
 }
 
 browser.storage.local.onChanged.addListener((changes) =>{
