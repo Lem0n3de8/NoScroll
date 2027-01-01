@@ -2,7 +2,6 @@
 const CONFIG = {
     instagramUrl: "https://www.instagram.com/",
     selectors:{
-        homePageStories: '[data-pagelet="story_tray"]',
         reelsTab: 'a[href="/reels/"]',
         exploreTab: 'a[href="/explore/"]',
         loadingState: '[data-visualcompletion="loading-state"]',
@@ -19,10 +18,9 @@ const CONFIG = {
 const root = document.documentElement;
 
 // Settings 
-function setStoriesHidden(hidden) {
-    const stories = document.querySelector(CONFIG.selectors.homePageStories);
-    if (!stories) return;
-    stories.classList.toggle("hidden-by-extension", hidden);
+function hideHomePageStories(enabled) {
+    // Hide the story tray
+    root.classList.toggle("ns-hide-stories", enabled);
 }
 
 function hideHomeFeed(hidden){
@@ -180,7 +178,7 @@ async function applySettings() {
     
     // Home page settings
     if (window.location.href === CONFIG.instagramUrl) {
-        setStoriesHidden(settings.homeStories ?? false);
+        hideHomePageStories(settings.homeStories ?? false);
         hideHomeFeed(settings.homeFeed ?? false);
     }
 

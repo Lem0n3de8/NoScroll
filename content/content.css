@@ -9,3 +9,7 @@ html.ns-grayscale{
 html.ns-void{
     display: none !important;
 }
+
+html.ns-hide-stories [data-pagelet="story_tray"]{
+    display: none !important;
+}
