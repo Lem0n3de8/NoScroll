@@ -5,3 +5,7 @@
 html.ns-grayscale{
     filter:grayscale(1);
 }
+
+html.ns-void{
+    display: none !important;
+}

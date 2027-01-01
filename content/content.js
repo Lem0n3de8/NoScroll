@@ -15,6 +15,9 @@ const CONFIG = {
     }
 }
 
+// Root <html> tag
+const root = document.documentElement;
+
 // Settings 
 function setStoriesHidden(hidden) {
     const stories = document.querySelector(CONFIG.selectors.homePageStories);
@@ -42,13 +45,12 @@ function hideHomeFeed(hidden){
 
 function setGrayScale(enabled){
     // Apply a gray filter on the whole page targetting the <html> root tag
-    const root = document.documentElement;
     root.classList.toggle("ns-grayscale", enabled); 
 }
 
 function setVoidMode(enabled){
-    const html = document.documentElement;
-    if (html) html.classList.toggle("hidden-by-extension", enabled);
+    // Hide the entire page by targeting the root tag
+    root.classList.toggle("ns-void", enabled);
 }
 
 function hideCommentButtons(enabled){
